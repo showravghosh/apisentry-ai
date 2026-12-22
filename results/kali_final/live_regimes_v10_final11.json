@@ -1,0 +1,170 @@
+{
+  "baseline": {
+    "attack_blocked": 435,
+    "attack_total": 500,
+    "legit_blocked": 0,
+    "legit_total": 250,
+    "legit_403": 0,
+    "legit_429": 0,
+    "attack_403": 180,
+    "attack_429": 255,
+    "per_run_detection": [
+      0.87,
+      0.87,
+      0.87,
+      0.87,
+      0.87
+    ],
+    "per_run_fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "shared_nat": {
+    "attack_blocked": 435,
+    "attack_total": 500,
+    "legit_blocked": 51,
+    "legit_total": 250,
+    "legit_403": 0,
+    "legit_429": 51,
+    "attack_403": 180,
+    "attack_429": 255,
+    "per_run_detection": [
+      0.87,
+      0.87,
+      0.87,
+      0.87,
+      0.87
+    ],
+    "per_run_fpr": [
+      0.2,
+      0.24,
+      0.18,
+      0.2,
+      0.2
+    ]
+  },
+  "address_rotation": {
+    "attack_blocked": 100,
+    "attack_total": 500,
+    "legit_blocked": 0,
+    "legit_total": 250,
+    "legit_403": 0,
+    "legit_429": 0,
+    "attack_403": 0,
+    "attack_429": 100,
+    "per_run_detection": [
+      0.2,
+      0.19,
+      0.22,
+      0.19,
+      0.2
+    ],
+    "per_run_fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "bursty_client": {
+    "attack_blocked": 435,
+    "attack_total": 500,
+    "legit_blocked": 57,
+    "legit_total": 150,
+    "legit_403": 0,
+    "legit_429": 57,
+    "attack_403": 180,
+    "attack_429": 255,
+    "per_run_detection": [
+      0.87,
+      0.87,
+      0.87,
+      0.87,
+      0.87
+    ],
+    "per_run_fpr": [
+      0.333,
+      0.467,
+      0.4,
+      0.2,
+      0.5
+    ]
+  },
+  "mobile_client": {
+    "attack_blocked": 434,
+    "attack_total": 500,
+    "legit_blocked": 0,
+    "legit_total": 200,
+    "legit_403": 0,
+    "legit_429": 0,
+    "attack_403": 179,
+    "attack_429": 255,
+    "per_run_detection": [
+      0.87,
+      0.87,
+      0.87,
+      0.87,
+      0.86
+    ],
+    "per_run_fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "shared_proxy_authenticated": {
+    "attack_blocked": 435,
+    "attack_total": 500,
+    "legit_blocked": 0,
+    "legit_total": 300,
+    "legit_403": 0,
+    "legit_429": 0,
+    "attack_403": 180,
+    "attack_429": 255,
+    "per_run_detection": [
+      0.87,
+      0.87,
+      0.87,
+      0.87,
+      0.87
+    ],
+    "per_run_fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "vpn_reconnect": {
+    "attack_blocked": 435,
+    "attack_total": 500,
+    "legit_blocked": 0,
+    "legit_total": 300,
+    "legit_403": 0,
+    "legit_429": 0,
+    "attack_403": 180,
+    "attack_429": 255,
+    "per_run_detection": [
+      0.87,
+      0.87,
+      0.87,
+      0.87,
+      0.87
+    ],
+    "per_run_fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

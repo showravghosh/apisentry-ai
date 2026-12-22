@@ -1,0 +1,13 @@
+APISentry gateway, frozen configuration v10 (final)
+Frozen: 2026-12-22, before any test with the seeds 11001-11005 (coverage), 11101-11105 (network regimes), 11201 (evasion, pace 0.5/1.5/5.0/2.5/3.5 s for medium flooding, slow flooding, slow brute force, slow enumeration and slow token replay), 11301-11303 (VAmPI legitimate users) and relay seed 11401.
+
+Policy: APISENTRY_POLICY=v10 (gateway/artifacts/policy_v10.json). Model, the 19 features, every threshold and every rule value are those of v9.
+
+v10 = v9 plus token verification (policy flag "verify_token": true). The gateway reads the signing key of the protected API from APISENTRY_TOKEN_KEY. A token subject is used only when the token has three parts, the header names HS256, the HMAC-SHA256 signature matches the key and the token has not expired. Any other token is treated as absent: the request is anonymous and is keyed by its source address. Requests without a token follow the same code path as in v9.
+Keys used in the live runs: the test API key (apishield-test-secret-key-change-me, test-api/auth.py) for the test API and for VAmPI with default settings; the VAmPI key (random) for VAmPI with its profile.
+
+Development checks (development seeds 9801-9841, not reported as results) were run before freezing.
+
+Previous frozen configuration v9 is included as previous_v9/ for comparison. Baselines: ModSecurity CRS PL1 (8081), rate limiter (9008/9118), APISentry-SIG without state reset (9000) and with reset hook (9006/9116); the separate no-reset coverage run uses original_as_deployed/. Tools go through experiments/tools/tool_relay_ua.py (one browser User-Agent for every tool) and tools_suite_ua.py.
+
+SHA-256: kali_run/FROZEN_SHA256_V10.txt (made by kali_run/make_freeze_v10.sh), kali_run/FROZEN_SHA256_V10_ADV.txt and kali_run/FROZEN_SHA256_V10_NORESET.txt.

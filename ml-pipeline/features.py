@@ -111,7 +111,7 @@ def source_key(df, key="ip"):
     raise ValueError(key)
 
 
-def window_features(df, key="ip", stream=None, strict=False):
+def window_features(df, key="ip", stream=None, strict=True):
     n = len(df)
     ts = df["ts"].to_numpy()
     src = source_key(df, key)
@@ -233,7 +233,7 @@ def encode(df, ep_classes=None):
     return out, ep_classes
 
 
-def build(df=None, mode="legacy", key="ip", stream=None, strict=False):
+def build(df=None, mode="legacy", key="ip", stream=None, strict=True):
     key = KEY if key == "default" else key
     if df is None:
         df = load_raw()

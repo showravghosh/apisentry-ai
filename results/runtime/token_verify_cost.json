@@ -1,0 +1,9 @@
+{
+  "python": "3.13.14",
+  "machine": "x86_64",
+  "calls_per_rep": 50000,
+  "reps": 15,
+  "median_us_without_verification": 4.5,
+  "median_us_with_verification": 14.58,
+  "median_extra_us": 10.08
+}

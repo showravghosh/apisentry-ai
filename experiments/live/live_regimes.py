@@ -74,6 +74,18 @@ def legit_proxy_auth(rng, toks):
     return out
 
 
+def legit_vpn(rng, toks):
+    exits = [rip(rng, 104), rip(rng, 105)]
+    out = []
+    for i in range(60):
+        k = i % len(toks)
+        u, t, uid = toks[k]
+        ip = exits[(k + (1 if i >= 30 else 0)) % 2]
+        out.append(send("GET", rng.choice(["/users/%d" % uid, "/cart", "/products"]), ip, t))
+        time.sleep(0.1 * rng.uniform(0.5, 1.5))
+    return out
+
+
 def rate(c):
     v = [x for x in c if x is not None]
     return sum(1 for x in v if x in BLOCK), len(v), sum(1 for x in v if x == 403), sum(1 for x in v if x == 429)
@@ -108,6 +120,7 @@ if __name__ == "__main__":
         "bursty_client": (atk_stable, lambda g: legit_browse(g, ["203.0.113.200"], n=30, pause=0.0)),
         "mobile_client": (atk_stable, lambda g: legit_mobile(g, alice)),
         "shared_proxy_authenticated": (atk_stable, lambda g: legit_proxy_auth(g, toks)),
+        "vpn_reconnect": (atk_stable, lambda g: legit_vpn(g, toks)),
     }
     res = {}
     for name, fn in REG.items():

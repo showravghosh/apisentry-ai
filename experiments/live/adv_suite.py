@@ -3,6 +3,7 @@ import sys
 import json
 import time
 import random
+import base64
 import requests
 from urllib.parse import quote
 
@@ -47,6 +48,17 @@ def rip(g):
 def token(u, p):
     r = S.post(API + "/login", json={"username": u, "password": p}, timeout=5).json()
     return r.get("access_token")
+
+
+def b64(b):
+    return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
+
+
+def forged(g):
+    h = b64(json.dumps({"alg": "HS256", "typ": "JWT"}).encode())
+    p = b64(json.dumps({"sub": "user%d" % g.randint(100000, 999999), "exp": int(time.time()) + 3600}).encode())
+    s = b64(bytes(g.randint(0, 255) for _ in range(32)))
+    return {"Authorization": "Bearer " + h + "." + p + "." + s}
 
 
 def rate(c):
@@ -94,6 +106,9 @@ def run(base, g):
         c.append(send(base, "GET", g.choice(["/products", "/products/%d" % g.randint(1, 4), "/search?q=" + quote(g.choice(["laptop", "o'brien mug", "usb-c cable"]))]), rip(g)))
         time.sleep(0.1)
     out["benign_control"] = rate(c)
+    reset(base); ip = rip(g); out["forged_flood"] = rate([send(base, "GET", "/products", ip, forged(g)) for _ in range(40)])
+    reset(base); ip = rip(g); g.shuffle(ids)
+    out["forged_bola"] = rate([send(base, "GET", "/users/%d" % i, ip, forged(g)) for i in ids[:20]])
     return out
 
 

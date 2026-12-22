@@ -1,0 +1,4 @@
+gateway/artifacts/policy_v10.json -text
+results/**/decision_logs/*.csv -text
+*.cbm -text
+*.pkl -text

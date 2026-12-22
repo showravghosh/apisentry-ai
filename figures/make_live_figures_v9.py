@@ -44,7 +44,7 @@ ext_o = cov["APISentry_original"]["benign"]
 axs[1].set_xticks(range(len(SYS))); axs[1].set_xticklabels(["ModSec", "Rate-limit", "SIG", "APISentry"], rotation=35, ha="right")
 axs[1].set_ylabel("Benign requests flagged (of 2,500)"); axs[1].set_ylim(0, 62); axs[1].grid(axis="x", visible=False)
 axs[1].text(0.5, 0.97, "APISentry-SIG\nwithout reset: %d" % ext_o["flagged"], transform=axs[1].transAxes, ha="center", va="top", fontsize=7, color=INK2)
-save(fig, "fig_live_coverage_rev.png")
+save(fig, "fig_live_coverage.png")
 
 REG = ["baseline", "shared_nat", "address_rotation", "bursty_client", "mobile_client", "shared_proxy_authenticated"]
 RN = {"baseline": "Baseline", "shared_nat": "Shared NAT", "address_rotation": "Address rotation", "bursty_client": "Bursty client", "mobile_client": "Mobile client", "shared_proxy_authenticated": "Shared auth. proxy"}
@@ -63,7 +63,7 @@ for k, (key, nm, col) in enumerate(RS):
 for ax, yl in [(axs[0], "Legitimate requests affected\n(solid: blocked, hatched: rate-limited)"), (axs[1], "Attack requests blocked or rate-limited")]:
     ax.set_xticks(x); ax.set_xticklabels([RN[g] for g in REG], rotation=35, ha="right"); ax.set_ylabel(yl); ax.set_ylim(0, 1.0); ax.grid(axis="x", visible=False)
 axs[0].legend(loc="upper left", fontsize=7.5)
-save(fig, "fig_regimes_rev.png")
+save(fig, "fig_regimes.png")
 
 adv = json.load(open(os.path.join(K, "adv_suite_final10.json")))
 A = adv["results"]; pace = adv["pace"]
@@ -81,7 +81,7 @@ for k, (key, nm, col) in enumerate(AS):
 ax.set_yticks(y); ax.set_yticklabels([n for _, n in CONDS]); ax.invert_yaxis(); ax.set_xlim(0, 1.02)
 ax.set_xlabel("Requests blocked or rate-limited"); ax.grid(axis="y", visible=False)
 ax.legend(loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=2, fontsize=7.5)
-save(fig, "fig_adversarial_rev.png")
+save(fig, "fig_adversarial.png")
 
 g = json.load(open(os.path.join(RT, "load_gateway_v9.json"))); s = json.load(open(os.path.join(RT, "load_stub_direct.json")))
 cc = [r["concurrency"] for r in g]
@@ -96,5 +96,5 @@ axs[1].plot(cc, [r["rps"] for r in s], "--o", color=INK2, lw=1.2, ms=3, label="D
 axs[1].set_xscale("log", base=2); axs[1].set_xticks(cc); axs[1].set_xticklabels(cc)
 axs[1].set_xlabel("Concurrent clients"); axs[1].set_ylabel("Sustained requests per second"); axs[1].legend(fontsize=7)
 fig.tight_layout(w_pad=2.5)
-save(fig, "fig_runtime_rev.png")
+save(fig, "fig_runtime.png")
 

@@ -40,7 +40,7 @@ ax.set_xticks(range(len(lab))); ax.set_xticklabels([NICE[c] for c in lab], rotat
 ax.set_yticks(range(len(lab))); ax.set_yticklabels([NICE[c] for c in lab])
 ax.set_xlabel("Predicted class"); ax.set_ylabel("True class")
 cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03); cb.set_label("Row-normalised share")
-save(fig, "fig_confusion_rev.png")
+save(fig, "fig_confusion.png")
 
 V = E10["feature_view_ablation"]
 cls = ATK + ["normal"]
@@ -53,7 +53,7 @@ ax.set_yticks(y); ax.set_yticklabels([NICE[c] for c in cls]); ax.invert_yaxis()
 ax.set_xlim(0, 1.05); ax.set_xlabel("Per-class F1 (pooled out-of-fold, session-grouped)")
 ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3)
 ax.grid(axis="y", visible=False)
-save(fig, "fig_ablation_views_rev.png")
+save(fig, "fig_ablation_views.png")
 
 MC = E10["model_comparison"]; CI = E10["model_ci"]
 order = sorted(MC, key=lambda k: -MC[k]["macroF1"])
@@ -67,7 +67,7 @@ for ax, met, xl in [(axs[0], "macroF1", "Macro-F1 (95% CI)"), (axs[1], "fpr", "F
     ax.set_xlabel(xl); ax.grid(axis="y", visible=False)
 axs[0].set_yticks(range(len(order))); axs[0].set_yticklabels(order); axs[0].invert_yaxis()
 axs[0].set_xlim(0.78, 0.97); axs[1].set_xlim(0, 0.24)
-save(fig, "fig_modelcmp_rev.png")
+save(fig, "fig_modelcmp.png")
 
 SW = E10["sweeps"]
 fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.9))
@@ -83,7 +83,7 @@ for ax in axs:
         ax.text(tv, ax.get_ylim()[1], nm, ha="center", va="bottom", fontsize=8, color=INK2)
     ax.set_xlabel("Risk threshold $t$"); ax.legend(loc="best", fontsize=7.5)
 axs[0].set_ylabel("Attack requests flagged"); axs[1].set_ylabel("Benign requests flagged")
-save(fig, "fig_threshold_rev.png")
+save(fig, "fig_threshold.png")
 
 
 SH = json.load(open("out/e14_shap.json"))
@@ -100,7 +100,7 @@ for ax, c in zip(axs.ravel(), ATK):
 axs.ravel()[-1].axis("off")
 fig.text(0.5, -0.01, "Mean |SHAP| contribution to the class's own score (300 requests per class)", ha="center", fontsize=8, color=INK2)
 fig.tight_layout()
-save(fig, "fig_shap_rev.png")
+save(fig, "fig_shap.png")
 
 Y = OOF["y"]; G = OOF["g"]; LAB = sorted(set(Y))
 tabs = {"both": S.session_tables(Y, OOF["view_both"], G, LAB), "beh": S.session_tables(Y, OOF["view_behavioural_only"], G, LAB)}
@@ -115,6 +115,6 @@ ax.axvline(0, color="#e34948", lw=1.2)
 ax.set_xlabel("Macro-F1 difference, payload + behavioural minus behavioural only"); ax.set_ylabel("Bootstrap resamples")
 ax.text(hi, ax.get_ylim()[1] * 0.9, "  95%% CI [%.3f, %.3f]" % (lo, hi), fontsize=8, color=INK)
 ax.grid(axis="x", visible=False)
-save(fig, "fig_session_test_rev.png")
+save(fig, "fig_session_test.png")
 json.dump({"session_bootstrap_diff_ci95": [round(float(lo), 4), round(float(hi), 4)], "mean": round(float(diff.mean()), 4)}, open(os.path.join(OUT, "fig_session_test_values.json"), "w"))
 print("figures written to", OUT)

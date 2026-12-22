@@ -1,0 +1,426 @@
+{
+  "tools": {
+    "sqlmap": "1.10.10#stable",
+    "hydra": "Hydra v9.7 (c) 2023 by van Hauser/THC & David Maciejak - Please do not use in military or secret service organizations, or for illegal purposes (this is non-binding, these *** ignore laws and ethics anyway).",
+    "ffuf": "ffuf version: 2.3.0",
+    "ab": "This is ApacheBench, Version 2.3 <$Revision: 1934973 $>"
+  },
+  "api": "testapi",
+  "results": {
+    "ModSecurity_CRS": {
+      "sqlmap": {
+        "n": 52,
+        "n403": 48,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 9.6
+      },
+      "hydra_brute": {
+        "n": 1263,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 1261,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 300.1
+      },
+      "stuffing_fixed": {
+        "n": 90,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 89,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 12.8
+      },
+      "stuffing_rotate": {
+        "n": 85,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 85,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 11.2
+      },
+      "ffuf_enumeration": {
+        "n": 55,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 24,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 3.7
+      },
+      "ffuf_token_reuse": {
+        "n": 73,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 41,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 13.3
+      },
+      "ffuf_tampering_quantity": {
+        "n": 43,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 42,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 5.4
+      },
+      "ffuf_tampering_price": {
+        "n": 24,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 12,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 3.0
+      },
+      "ab_flooding": {
+        "n": 324,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 23,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 8.8
+      }
+    },
+    "RateLimit_baseline": {
+      "sqlmap": {
+        "n": 60,
+        "n403": 0,
+        "n429": 3,
+        "n_other_4xx": 5,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 16.2
+      },
+      "hydra_brute": {
+        "n": 83,
+        "n403": 0,
+        "n429": 78,
+        "n_other_4xx": 5,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 5.6
+      },
+      "stuffing_fixed": {
+        "n": 40,
+        "n403": 0,
+        "n429": 35,
+        "n_other_4xx": 5,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 2.6
+      },
+      "stuffing_rotate": {
+        "n": 40,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 40,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 10.0
+      },
+      "ffuf_enumeration": {
+        "n": 40,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 10,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 2.8
+      },
+      "ffuf_token_reuse": {
+        "n": 30,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 7.6
+      },
+      "ffuf_tampering_quantity": {
+        "n": 20,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 20,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 5.2
+      },
+      "ffuf_tampering_price": {
+        "n": 10,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 2.9
+      },
+      "ab_flooding": {
+        "n": 300,
+        "n403": 0,
+        "n429": 259,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 2.2
+      }
+    },
+    "APISentry_original_fresh": {
+      "sqlmap": {
+        "n": 52,
+        "n403": 48,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 3.3
+      },
+      "hydra_brute": {
+        "n": 82,
+        "n403": 77,
+        "n429": 1,
+        "n_other_4xx": 4,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 5.5
+      },
+      "stuffing_fixed": {
+        "n": 40,
+        "n403": 37,
+        "n429": 0,
+        "n_other_4xx": 3,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 2.1
+      },
+      "stuffing_rotate": {
+        "n": 40,
+        "n403": 0,
+        "n429": 0,
+        "n_other_4xx": 40,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 10.7
+      },
+      "ffuf_enumeration": {
+        "n": 40,
+        "n403": 36,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 2.3
+      },
+      "ffuf_token_reuse": {
+        "n": 30,
+        "n403": 28,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 6.5
+      },
+      "ffuf_tampering_quantity": {
+        "n": 20,
+        "n403": 17,
+        "n429": 0,
+        "n_other_4xx": 3,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 4.3
+      },
+      "ffuf_tampering_price": {
+        "n": 10,
+        "n403": 3,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 2.6
+      },
+      "ab_flooding": {
+        "n": 300,
+        "n403": 284,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 1.4
+      }
+    },
+    "APISentry_v9": {
+      "sqlmap": {
+        "n": 58,
+        "n403": 38,
+        "n429": 7,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 106.4
+      },
+      "hydra_brute": {
+        "n": 82,
+        "n403": 36,
+        "n429": 42,
+        "n_other_4xx": 4,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 5.2
+      },
+      "stuffing_fixed": {
+        "n": 40,
+        "n403": 30,
+        "n429": 7,
+        "n_other_4xx": 3,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 1.7
+      },
+      "stuffing_rotate": {
+        "n": 40,
+        "n403": 23,
+        "n429": 13,
+        "n_other_4xx": 4,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 1.9
+      },
+      "ffuf_enumeration": {
+        "n": 40,
+        "n403": 34,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 2.3
+      },
+      "ffuf_token_reuse": {
+        "n": 30,
+        "n403": 17,
+        "n429": 7,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 6.9
+      },
+      "ffuf_tampering_quantity": {
+        "n": 20,
+        "n403": 20,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 4.2
+      },
+      "ffuf_tampering_price": {
+        "n": 10,
+        "n403": 10,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 2.1
+      },
+      "ab_flooding": {
+        "n": 300,
+        "n403": 0,
+        "n429": 283,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 1.7
+      }
+    },
+    "APISentry_v10": {
+      "sqlmap": {
+        "n": 58,
+        "n403": 38,
+        "n429": 7,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 106.2
+      },
+      "hydra_brute": {
+        "n": 82,
+        "n403": 36,
+        "n429": 42,
+        "n_other_4xx": 4,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 5.2
+      },
+      "stuffing_fixed": {
+        "n": 40,
+        "n403": 30,
+        "n429": 7,
+        "n_other_4xx": 3,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 1.7
+      },
+      "stuffing_rotate": {
+        "n": 40,
+        "n403": 23,
+        "n429": 13,
+        "n_other_4xx": 4,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 2.3
+      },
+      "ffuf_enumeration": {
+        "n": 40,
+        "n403": 34,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 2.3
+      },
+      "ffuf_token_reuse": {
+        "n": 30,
+        "n403": 17,
+        "n429": 7,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 6.6
+      },
+      "ffuf_tampering_quantity": {
+        "n": 20,
+        "n403": 20,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 4.2
+      },
+      "ffuf_tampering_price": {
+        "n": 10,
+        "n403": 10,
+        "n429": 0,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 2.1
+      },
+      "ab_flooding": {
+        "n": 300,
+        "n403": 0,
+        "n429": 284,
+        "n_other_4xx": 0,
+        "n_5xx": 0,
+        "n_err": 0,
+        "seconds": 1.6
+      }
+    }
+  }
+}

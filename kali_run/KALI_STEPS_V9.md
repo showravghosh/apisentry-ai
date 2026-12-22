@@ -2,12 +2,12 @@
 
 The run uses the frozen configuration v9 and the seeds 10001–10005 (coverage), 10101–10105 (network regimes), 10201 (evasion), 10301–10303 (VAmPI legitimate users) and 10401 (tool relay). The script verifies the SHA-256 checksums of all frozen files before it starts. Every third-party tool sends one browser User-Agent through the relay, so that all systems judge the requests rather than the tool names.
 
-## 1. Unpack the archive
+## 1. Unpack the package
 
 ```
 cd ~
-unzip -o apisentry_review_archive.zip
-cd ~/apisentry_review_archive
+unzip -o APISentry_reproducibility_package.zip
+cd ~/APISentry
 mkdir -p kali/logs kali/results
 ```
 
@@ -15,7 +15,7 @@ The script expects Python environments with the packages of `requirements.txt` a
 
 ## 2. Start the two prerequisite services
 
-Start the test API (`test-api/`) on port 8000 and ModSecurity with the OWASP Core Rule Set (paranoia level 1, default anomaly thresholds) on port 8081, proxying to port 8000. The script starts VAmPI itself with Docker (`erev0s/vampi:latest` on port 5000). Check both services:
+Start the test API (`test-api/`) on port 8000 and ModSecurity with the OWASP Core Rule Set (paranoia level 1, default anomaly thresholds) on port 8081, proxying to port 8000 (`docker compose -f baseline/docker-compose.yml up -d`). The script starts VAmPI itself with Docker (`erev0s/vampi:latest` on port 5000). Check both services:
 
 ```
 curl -s -o /dev/null -w "8000 -> %{http_code}\n" http://127.0.0.1:8000/

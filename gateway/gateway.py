@@ -4,6 +4,8 @@ import json
 import time
 import csv
 import base64
+import hmac
+import hashlib
 import asyncio
 from collections import deque, OrderedDict
 from datetime import datetime, timezone
@@ -53,6 +55,8 @@ PROFILE = json.load(open(PROFILE_PATH)) if PROFILE_PATH else {}
 LOGIN_PATHS = set(PROFILE.get("login_paths", ["/login"]))
 LOGIN_FAIL_MARKER = PROFILE.get("login_fail_marker", "").encode()
 OBJECT_PATTERNS = [re.compile(x) for x in PROFILE.get("object_patterns", [r"^/users/(\d+)"])]
+VERIFY_TOKEN = bool((V3 or {}).get("verify_token", False))
+TOKEN_KEY = os.getenv("APISENTRY_TOKEN_KEY", "")
 
 
 class BoundedState(OrderedDict):
@@ -152,7 +156,8 @@ def reset_state():
 @app.get("/__apisentry/state")
 def state_size():
     return {"ip_keys": len(state), "ip_keys_long": len(state_long), "token_keys": len(token_state),
-            "token_keys_long": len(token_state_long), "policy": POLICY, "profile": PROFILE.get("name", "default"), "pooled": POOLED, "async_log": ASYNC_LOG}
+            "token_keys_long": len(token_state_long), "policy": POLICY, "profile": PROFILE.get("name", "default"), "pooled": POOLED, "async_log": ASYNC_LOG,
+            "verify_token": VERIFY_TOKEN, "token_key_set": bool(TOKEN_KEY)}
 
 
 def normalize_endpoint(path):
@@ -204,14 +209,28 @@ def enc(col, val):
     return classes.index(val) if val in classes else len(classes)
 
 
+def b64url(s):
+    return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
+
+
 def token_subject(auth_header):
     if not auth_header or not auth_header.lower().startswith("bearer "):
         return None
-    token = auth_header.split(" ", 1)[1]
+    token = auth_header.split(" ", 1)[1].strip()
     try:
-        part = token.split(".")[1]
-        part += "=" * (-len(part) % 4)
-        return json.loads(base64.urlsafe_b64decode(part)).get("sub")
+        parts = token.split(".")
+        if VERIFY_TOKEN:
+            if len(parts) != 3 or not TOKEN_KEY:
+                return None
+            if json.loads(b64url(parts[0])).get("alg") != "HS256":
+                return None
+            mac = hmac.new(TOKEN_KEY.encode(), (parts[0] + "." + parts[1]).encode(), hashlib.sha256).digest()
+            if not hmac.compare_digest(mac, b64url(parts[2])):
+                return None
+        payload = json.loads(b64url(parts[1]))
+        if VERIFY_TOKEN and "exp" in payload and float(payload["exp"]) < time.time():
+            return None
+        return payload.get("sub")
     except Exception:
         return None
 
@@ -502,7 +521,7 @@ async def proxy(path: str, request: Request):
     body_bytes = await request.body()
     feats, meta = extract(request, body_bytes)
     pred, risk = score(feats)
-    if POLICY in ("v3", "v4", "v5", "v6", "v7", "v8", "v9"):
+    if POLICY in ("v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10"):
         pred, risk, decision = policy_v3(feats, pred, risk, meta)
     else:
         pred, risk, decision = (policy_v2 if POLICY == "v2" else policy_v1)(feats, pred, risk)
